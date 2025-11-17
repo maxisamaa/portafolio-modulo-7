@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2>{{ titulo.nombre }}</h2>
+<p><strong>Autor:</strong> {{ titulo.autor }}</p>
+<p><strong>Precio:</strong> ${{ titulo.precio }}</p>
+<p><strong>Editoriales:</strong>
+    {% for editorial in titulo.editoriales.all %}
+        <span class="badge bg-info">{{ editorial.nombre }}</span>
+    {% empty %}
+        Sin editoriales
+    {% endfor %}
+</p>
+<a href="{% url 'editar_titulo' titulo.id %}" class="btn btn-warning">Editar</a>
+<a href="{% url 'titulo-lista' %}" class="btn btn-secondary">Volver</a>
+{% endblock %}

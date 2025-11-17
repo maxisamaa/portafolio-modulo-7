@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2>Editoriales</h2>
+<a href="{% url 'crear_editorial' %}" class="btn btn-success mb-3">➕ Nueva editorial</a>
+<ul class="list-group">
+    {% for editorial in editoriales %}
+    <li class="list-group-item d-flex justify-content-between">
+        {{ editorial.nombre }}
+        <div>
+            <a href="{% url 'editar_editorial' editorial.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'eliminar_editorial' editorial.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item">No hay editoriales registradas.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2>Eliminar editorial</h2>
+<p>¿Deseas eliminar <strong>{{ object.nombre }}</strong>?</p>
+<form method="post">{% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'lista_editoriales' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

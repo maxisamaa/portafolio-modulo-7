@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio | Librería</title>
+</head>
+<body>
+    <h1>Bienvenido a la Librería</h1>
+    <nav>
+        <ul>
+            <li><a href="{% url 'lista_titulos' %}">Ver Libros</a></li>
+            <li><a href="{% url 'lista_autores' %}">Ver Autores</a></li>
+            <li><a href="{% url 'lista_editoriales' %}">Ver Editoriales</a></li>
+        </ul>
+    </nav>
+</body>
+</html>
+
+{% endblock %}
